@@ -8,13 +8,13 @@ ABS_DEBUG="$(pwd)/$SOURCE_DEBUG"
 ABS_BUILD="$(pwd)/$SOURCE_RELEASE"
 
 tar_name() {
-  NAME_TAR=$(cargo pkgid | cut -d# -f2 | cut -d: -f2 | sed 's/_/-/g; s/@/-/')
-  echo "$NAME_TAR-linux-x86_64.tar.gz"
+  local name_tar=$(cargo pkgid | cut -d# -f2 | cut -d: -f2 | sed 's/_/-/g; s/@/-/')
+  echo "$name_tar-linux-x86_64.tar.gz"
 }
 
 tar_build() {
-  NAME_TAR=$(tar_name)
-  cd build && tar -czvf "../$NAME_TAR" .
+  local name_tar=$(tar_name)
+  cd build && tar -czvf "../$name_tar" .
 }
 
 debug_env() {
